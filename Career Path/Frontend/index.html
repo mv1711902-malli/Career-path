@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPath - Smart Career Guidance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>Career<span>Path.</span></h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#auth">Login</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#careers">Careers</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#skills">Skills</a>
+        <a href="#roadmap">Roadmap</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <h1>Discover Your Skills.<br>
+        Build Your <span>Future.</span>
+    </h1>
+
+    <p>Explore careers, analyze skills and create your personalized learning roadmap.</p>
+
+    <a href="#auth" class="btn">Get Started</a>
+</section>
+
+<section id="auth" class="section">
+    <h2>Student Login / Register</h2>
+
+    <div class="panel">
+        <input type="email" id="authEmail" placeholder="Email">
+        <input type="password" id="authPassword" placeholder="Password">
+
+        <button id="registerBtn">Register</button>
+        <button id="loginBtn">Login</button>
+        <button id="logoutBtn" hidden>Logout</button>
+
+        <p id="authMessage"></p>
+        <p id="authStatus">Not logged in</p>
+    </div>
+</section>
+
+<section id="dashboard" class="section">
+    <h2>Student Dashboard</h2>
+
+    <div class="dashboard">
+        <div class="card">
+            <h3 id="welcomeName">Student</h3>
+            <p>Welcome to CareerPath</p>
+        </div>
+
+        <div class="card">
+            <h3 id="dashCareer">Not completed</h3>
+            <p>Career Match</p>
+        </div>
+
+        <div class="card">
+            <h3 id="dashProgress">0%</h3>
+            <p>Learning Progress</p>
+        </div>
+
+        <div class="card">
+            <h3 id="dashSaved">0</h3>
+            <p>Saved Careers</p>
+        </div>
+
+        <div class="card">
+            <h3 id="dashSkills">0</h3>
+            <p>Selected Skills</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Student Profile</h2>
+
+    <div class="panel">
+        <form id="profileForm">
+            <input id="studentName" placeholder="Full Name" required>
+            <input id="department" placeholder="Department">
+
+            <select id="education" required>
+                <option value="">Select Education</option>
+                <option>B.Tech</option>
+                <option>B.E.</option>
+                <option>B.Sc</option>
+                <option>BCA</option>
+                <option>BBA</option>
+            </select>
+
+            <select id="studyYear">
+                <option value="">Select Year</option>
+                <option>First Year</option>
+                <option>Second Year</option>
+                <option>Third Year</option>
+                <option>Fourth Year</option>
+            </select>
+
+            <select id="interest">
+                <option value="">Select Interest</option>
+                <option>Technology</option>
+                <option>Design</option>
+                <option>Business</option>
+                <option>Science</option>
+            </select>
+
+            <button type="submit">Save Profile</button>
+        </form>
+
+        <p id="profileMessage"></p>
+    </div>
+</section>
+
+<section id="careers" class="section">
+    <h2>Explore Careers</h2>
+
+    <input id="careerSearch" placeholder="Search careers">
+
+    <select id="careerFilter">
+        <option value="all">All Categories</option>
+        <option value="technology">Technology</option>
+        <option value="design">Design</option>
+        <option value="business">Business</option>
+        <option value="science">Science</option>
+    </select>
+
+    <div id="careerGrid" class="grid"></div>
+    <div id="careerDetails" class="panel" hidden></div>
+</section>
+
+<section id="assessment" class="section">
+    <h2>Career Assessment</h2>
+
+    <div class="panel">
+        <p id="questionNumber"></p>
+
+        <div class="progress">
+            <div id="quizBar"></div>
+        </div>
+
+        <h3 id="questionText"></h3>
+
+        <div id="answerList"></div>
+
+        <button id="prevQuestion">Previous</button>
+        <button id="nextQuestion">Next</button>
+
+        <div id="quizResult" hidden></div>
+    </div>
+</section>
+
+<section id="skills" class="section">
+    <h2>Skill Gap Analyzer</h2>
+
+    <div class="panel">
+        <select id="dreamCareer">
+            <option value="">Select Career</option>
+        </select>
+
+        <div id="skillList"></div>
+
+        <button id="analyzeBtn">Analyze Skills</button>
+
+        <div id="skillResult" hidden></div>
+    </div>
+</section>
+
+<section id="roadmap" class="section">
+    <h2>Learning Roadmap</h2>
+
+    <div class="panel">
+        <h3 id="roadmapTitle">Web Developer Roadmap</h3>
+
+        <h3 id="roadmapPercent">0%</h3>
+
+        <div class="progress">
+            <div id="roadmapBar"></div>
+        </div>
+
+        <div id="roadmapList"></div>
+
+        <button id="resetRoadmap">Reset Progress</button>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Saved Careers</h2>
+    <div id="savedList"></div>
+</section>
+
+<section class="section">
+    <h2>Resume Builder</h2>
+
+    <div class="panel">
+        <input id="resumeName" placeholder="Full Name">
+        <input id="resumeEmail" placeholder="Email">
+        <input id="resumePhone" placeholder="Phone">
+        <input id="resumeEducation" placeholder="Education">
+
+        <textarea id="resumeSkills" placeholder="Skills"></textarea>
+        <textarea id="resumeProjects" placeholder="Projects"></textarea>
+        <textarea id="resumeObjective" placeholder="Career Objective"></textarea>
+
+        <button id="generateResume">Generate Resume</button>
+
+        <div id="resumeOutput" hidden></div>
+    </div>
+</section>
+
+<footer>
+    <h2>CareerPath.</h2>
+    <p>Discover your skills. Build your future.</p>
+    <p>Developed by Veeramreddy Nagamallikarjuna and Bommena Mahimanvitha</p>
+    <p>© 2026 CareerPath</p>
+</footer>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
